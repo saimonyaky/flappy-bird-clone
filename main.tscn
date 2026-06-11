@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bvpnynt0wo3dj"]
+
+[ext_resource type="Script" uid="uid://tcf1m6ev2lvy" path="res://Main.cs" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://d06d3oj7osvuh" path="res://bird.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://dufpodxlswxp" path="res://background-day.png" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://hbmfwkhehj7c" path="res://pause_menu.tscn" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://btychjx6yysav" path="res://gameover.png" id="5_lquwl"]
+[ext_resource type="AudioStream" uid="uid://cmxwiq588hm8h" path="res://point.ogg" id="6_7mycd"]
+
+[node name="Main" type="Node2D" unique_id=293650008]
+script = ExtResource("1_0xm2m")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=519387173]
+position = Vector2(144, 256)
+texture = ExtResource("2_h2yge")
+
+[node name="Bird" parent="." unique_id=1804395008 instance=ExtResource("1_ig7tw")]
+position = Vector2(144, 0)
+
+[node name="PipeSpawner" type="Timer" parent="." unique_id=1676947043]
+wait_time = 1.5
+autostart = true
+
+[node name="PauseMenu" parent="." unique_id=709007796 instance=ExtResource("4_1bvp3")]
+unique_name_in_owner = true
+visible = false
+offset_left = 145.0
+offset_top = 293.0
+offset_right = 145.0
+offset_bottom = 293.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=650610694]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=2029474508]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="GameOver" type="TextureRect" parent="UI" unique_id=898814611]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -21.0
+offset_right = 96.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_lquwl")
+
+[node name="PauseBtn" type="Button" parent="UI" unique_id=539237517]
+unique_name_in_owner = true
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="GameAudio" type="AudioStreamPlayer2D" parent="." unique_id=36929912]
+stream = ExtResource("6_7mycd")
